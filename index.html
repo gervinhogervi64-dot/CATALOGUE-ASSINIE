@@ -16,12 +16,11 @@
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            padding: 0;
+            padding-bottom: 120px;
             background-color: var(--bg);
             color: var(--primary);
         }
 
-        /* Message défilant mis à jour */
         .marquee-container {
             background: var(--warning);
             color: white;
@@ -46,7 +45,7 @@
 
         header {
             text-align: center;
-            padding: 40px 20px;
+            padding: 50px 20px;
             background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80');
             background-size: cover;
             color: white;
@@ -55,49 +54,73 @@
 
         .container { max-width: 800px; margin: auto; padding: 20px; }
 
-        h2 {
-            border-left: 5px solid var(--accent);
-            padding-left: 15px;
-            margin-top: 40px;
-            text-transform: uppercase;
-            font-size: 1.2rem;
-            color: var(--primary);
-            background: rgba(230, 126, 34, 0.1);
-        }
+        h2 { border-left: 5px solid var(--accent); padding-left: 15px; margin-top: 40px; text-transform: uppercase; font-size: 1.2rem; background: rgba(230, 126, 34, 0.05); }
 
         .card {
             display: flex;
             align-items: center;
             background: white;
             padding: 15px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-
-        .card:hover { transform: scale(1.01); }
 
         .info { flex: 1; }
-        .info b { display: block; font-size: 1.1rem; margin-bottom: 5px; }
-        .price { color: var(--accent); font-weight: bold; font-size: 1rem; }
+        .info b { display: block; font-size: 1rem; color: #333; }
+        .price { color: var(--accent); font-weight: bold; }
 
-        button {
-            background-color: var(--success);
-            color: white;
-            border: none;
-            padding: 10px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f1f2f6;
+            padding: 8px 15px;
+            border-radius: 30px;
         }
 
-        .delivery-info {
-            text-align: center;
-            color: var(--warning);
+        .btn-qty {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
             font-weight: bold;
-            margin: 10px 0;
-            font-size: 0.9rem;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-val { font-weight: bold; min-width: 20px; text-align: center; font-size: 1.1rem; }
+
+        .order-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+            box-sizing: border-box;
+        }
+
+        .total-display { font-size: 1.3rem; font-weight: bold; }
+
+        .btn-validate {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1.1rem;
         }
 
         .payment-box {
@@ -105,100 +128,188 @@
             border: 2px dashed var(--accent);
             padding: 20px;
             border-radius: 15px;
-            margin-top: 40px;
+            margin: 40px 0;
             text-align: center;
         }
-
-        .activity-card { background: #eef2f3; border: 1px solid #d1d8e0; }
-
     </style>
 </head>
 <body>
 
 <div class="marquee-container">
     <div class="marquee-text">
-        ⚠️ IMPORTANCE : Livraison à partir de 2 500 FCFA — La commande est validée uniquement après PAIEMENT TOTAL sur nos numéros — Merci de votre confiance !
+        🛵 LIVRAISON : À partir de 2 500 FCFA — COMMANDE VALIDÉE APRÈS PAIEMENT TOTAL — WAVE / MOOV : 0101300528 — ORANGE : 0788747766 — Bon appétit !
     </div>
 </div>
 
 <header>
     <h1>🌴 ASSINIE MAFIA</h1>
-    <p>L'excellence culinaire au bord de la lagune</p>
+    <p>Composez votre menu et recevez votre reçu WhatsApp</p>
 </header>
 
 <div class="container">
 
-    <!-- 1. NOURRITURES -->
     <section>
-        <h2>🍽️ 1 - NOURRITURES</h2>
-        
-        <!-- SOUPE (Nouvelle sous-section) -->
-        <div style="padding-left: 10px; margin-bottom: 15px; color: var(--accent); font-weight: bold;">🥣 NOS SOUPES</div>
+        <h2>🥗 ENTRÉES</h2>
         <div class="card">
-            <div class="info"><b>Soupe du Pêcheur / Diverses</b><span class="price">À partir de 10 000 FCFA</span></div>
-            <button onclick="commander('Soupe', 10000)">Commander</button>
+            <div class="info"><b>Salade composée (Poulet/Thon)</b><span class="price">5 000 FCFA</span></div>
+            <div class="qty-controls">
+                <button class="btn-qty" onclick="changeQty('Salade composée', 5000, -1)">-</button>
+                <span class="qty-val" id="qty-Salade-composée">0</span>
+                <button class="btn-qty" onclick="changeQty('Salade composée', 5000, 1)">+</button>
+            </div>
+        </div>
+        <div class="card">
+            <div class="info"><b>Salade végétarienne (Crudités)</b><span class="price">5 000 FCFA</span></div>
+            <div class="qty-controls">
+                <button class="btn-qty" onclick="changeQty('Salade-végétarienne', 5000, -1)">-</button>
+                <span class="qty-val" id="qty-Salade-végétarienne">0</span>
+                <button class="btn-qty" onclick="changeQty('Salade-végétarienne', 5000, 1)">+</button>
+            </div>
         </div>
 
-        <div style="padding-left: 10px; margin-bottom: 15px; color: var(--accent); font-weight: bold;">🔥 SPÉCIALITÉS</div>
-        <div class="card">
-            <div class="info"><b>Poulet Braisé</b><span class="price">10 000 FCFA</span></div>
-            <button onclick="commander('Poulet Braisé', 10000)">Commander</button>
-        </div>
+        <h2>🔥 PLATS AU BARBECUE & SNACKS</h2>
+        <script>
+            const barbecue = [
+                ['Cailles braisées', 10000], ['Langouste grillée', 23000], 
+                ['Lapin braisé', 18000], ['Pintade braisée', 18000], ['Poulet braisé', 10000],
+                ['Sandwich au poulet', 3000], ['Sandwich au thon', 3000]
+            ];
+            barbecue.forEach(item => {
+                document.write(`
+                    <div class="card">
+                        <div class="info"><b>${item[0]}</b><span class="price">${item[1].toLocaleString()} FCFA</span></div>
+                        <div class="qty-controls">
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, -1)">-</button>
+                            <span class="qty-val" id="qty-${item[0].replace(/\s+/g, '-')}">0</span>
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, 1)">+</button>
+                        </div>
+                    </div>
+                `);
+            });
+        </script>
 
-        <div class="card">
-            <div class="info"><b>Langouste Grillée</b><span class="price">23 000 FCFA</span></div>
-            <button onclick="commander('Langouste Grillée', 23000)">Commander</button>
-        </div>
+        <h2>🍢 LES BROCHETTES</h2>
+        <script>
+            const brochettes = [
+                ['Brochette de poisson', 10000], ['Brochette de poulet', 10000],
+                ['Brochettes d\'escargots', 10000], ['Brochettes de bœuf', 10000],
+                ['Brochettes de gambas', 20000], ['Brochettes gésiers poulet', 8000]
+            ];
+            brochettes.forEach(item => {
+                document.write(`
+                    <div class="card">
+                        <div class="info"><b>${item[0]}</b><span class="price">${item[1].toLocaleString()} FCFA</span></div>
+                        <div class="qty-controls">
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, -1)">-</button>
+                            <span class="qty-val" id="qty-${item[0].replace(/\s+/g, '-').replace(/'/g, '-')}">0</span>
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, 1)">+</button>
+                        </div>
+                    </div>
+                `);
+            });
+        </script>
 
-        <div class="card">
-            <div class="info"><b>Poêlée de Lapin Coco-Curry</b><span class="price">20 000 FCFA</span></div>
-            <button onclick="commander('Lapin Coco-Curry', 20000)">Commander</button>
-        </div>
+        <h2>🍝 PÂTES & SOUPE</h2>
+        <script>
+            const patesSoupes = [
+                ['Soupe (POISSON)', 10000], ['Soupe (POULET)', 10000],
+                ['Spaghettis aux écrevisses', 13000], ['Spaghettis Carbonara', 10000]
+            ];
+            patesSoupes.forEach(item => {
+                document.write(`
+                    <div class="card">
+                        <div class="info"><b>${item[0]}</b><span class="price">${item[1].toLocaleString()} FCFA</span></div>
+                        <div class="qty-controls">
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, -1)">-</button>
+                            <span class="qty-val" id="qty-${item[0].replace(/\s+/g, '-').replace(/\(/g, '').replace(/\)/g, '')}">0</span>
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, 1)">+</button>
+                        </div>
+                    </div>
+                `);
+            });
+        </script>
+
+        <h2>🍚 GARNITURES</h2>
+        <script>
+            const garnitures = [
+                ['Alloco', 1000], ['Attiéké', 500], ['Attiéké huile rouge', 1000],
+                ['Frites d\'ignames', 1000], ['Frites de pommes', 1000], ['Riz', 1000]
+            ];
+            garnitures.forEach(item => {
+                document.write(`
+                    <div class="card">
+                        <div class="info"><b>${item[0]}</b><span class="price">${item[1].toLocaleString()} FCFA</span></div>
+                        <div class="qty-controls">
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, -1)">-</button>
+                            <span class="qty-val" id="qty-${item[0].replace(/\s+/g, '-').replace(/'/g, '-')}">0</span>
+                            <button class="btn-qty" onclick="changeQty('${item[0]}', ${item[1]}, 1)">+</button>
+                        </div>
+                    </div>
+                `);
+            });
+        </script>
     </section>
 
-    <!-- 2. BOISSONS -->
     <section>
         <h2>🥤 2 - BOISSONS</h2>
-        <div class="card">
-            <div class="info"><b>Sucreries & Bières</b><span class="price">1 000 - 2 000 FCFA</span></div>
-            <button onclick="commander('Boisson', 1000)">Commander</button>
-        </div>
-        <div class="card">
-            <div class="info"><b>Vins de Table</b><span class="price">À partir de 15 000 FCFA</span></div>
-            <button onclick="commander('Bouteille de Vin', 15000)">Commander</button>
-        </div>
+        <div class="card"><div class="info"><b>Eau</b><span class="price">500 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Eau 500F', 500, -1)">-</button><span class="qty-val" id="qty-Eau-500F">0</span><button class="btn-qty" onclick="changeQty('Eau 500F', 500, 1)">+</button></div></div>
+        <div class="card"><div class="info"><b>Eau</b><span class="price">1 000 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Eau 1000F', 1000, -1)">-</button><span class="qty-val" id="qty-Eau-1000F">0</span><button class="btn-qty" onclick="changeQty('Eau 1000F', 1000, 1)">+</button></div></div>
+        <div class="card"><div class="info"><b>Sucreries / Bières</b><span class="price">2 000 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Boissons', 2000, -1)">-</button><span class="qty-val" id="qty-Boissons">0</span><button class="btn-qty" onclick="changeQty('Boissons', 2000, 1)">+</button></div></div>
+        <div class="card"><div class="info"><b>Champagne</b><span class="price">60 000 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Champagne', 60000, -1)">-</button><span class="qty-val" id="qty-Champagne">0</span><button class="btn-qty" onclick="changeQty('Champagne', 60000, 1)">+</button></div></div>
     </section>
 
-    <!-- 3. ACTIVITÉS LAGUNAIRES -->
     <section>
         <h2>🚤 3 - ACTIVITÉS LAGUNAIRES</h2>
-        <div class="card activity-card">
-            <div class="info"><b>Jet-Ski</b><span class="price">1 500 FCFA / min</span></div>
-            <button onclick="commander('Jet-Ski', 1500)">Réserver</button>
-        </div>
-        <div class="card activity-card">
-            <div class="info"><b>Balade Lagunaire (1h30)</b><span class="price">12 000 FCFA / pers</span></div>
-            <button onclick="commander('Balade Lagunaire', 12000)">Réserver</button>
-        </div>
+        <div class="card" style="background:#eef2f3"><div class="info"><b>Balade Lagunaire</b><span class="price">10 000 FCFA / pers</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Balade Lagunaire', 10000, -1)">-</button><span class="qty-val" id="qty-Balade-Lagunaire">0</span><button class="btn-qty" onclick="changeQty('Balade Lagunaire', 10000, 1)">+</button></div></div>
+        <div class="card" style="background:#eef2f3"><div class="info"><b>Jet-Ski (la min)</b><span class="price">1 500 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Jet-Ski', 1500, -1)">-</button><span class="qty-val" id="qty-Jet-Ski">0</span><button class="btn-qty" onclick="changeQty('Jet-Ski', 1500, 1)">+</button></div></div>
+        <div class="card" style="background:#eef2f3"><div class="info"><b>Location Bateau de Luxe</b><span class="price">Dès 150 000 FCFA</span></div><div class="qty-controls"><button class="btn-qty" onclick="changeQty('Bateau-Luxe', 150000, -1)">-</button><span class="qty-val" id="qty-Bateau-Luxe">0</span><button class="btn-qty" onclick="changeQty('Bateau-Luxe', 150000, 1)">+</button></div></div>
     </section>
 
-    <div class="delivery-info">🛵 Livraison disponible à partir de 2 500 FCFA</div>
-
     <div class="payment-box">
-        <h3>💳 PAIEMENTS (WAVE / MOOV / ORANGE)</h3>
-        <p><b>Numéros :</b> 01 01 30 05 28 / 07 88 74 77 66</p>
+        <h3>💳 INFOS PAIEMENT</h3>
+        <p><b>MOOV & WAVE :</b> 01 01 30 05 28</p>
+        <p><b>ORANGE MONEY :</b> 07 88 74 77 66</p>
     </div>
 </div>
 
+<div class="order-bar">
+    <div class="total-display">Total: <span id="total-amount">0</span> FCFA</div>
+    <button class="btn-validate" onclick="validerCommande()">Valider ma commande ✅</button>
+</div>
+
 <script>
-function commander(nom, prix) {
-    let message = "Bonjour Assinie Mafia, je souhaite commander : " + nom + 
-                  " (Prix : " + prix + " FCFA).\n" +
-                  "J'ai noté que la livraison est à partir de 2500F et que la validation se fait après paiement total.";
-    
-    let numero = "2250101300528";
-    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(message), "_blank");
-}
+    let panier = {};
+    let totalGlobal = 0;
+
+    function changeQty(nom, prix, delta) {
+        if (!panier[nom]) panier[nom] = { qty: 0, prix: prix };
+        panier[nom].qty += delta;
+        if (panier[nom].qty < 0) panier[nom].qty = 0;
+
+        let id = "qty-" + nom.replace(/\s+/g, '-').replace(/'/g, '-').replace(/\(/g, '').replace(/\)/g, '');
+        let el = document.getElementById(id);
+        if (el) el.innerText = panier[nom].qty;
+        calculerTotal();
+    }
+
+    function calculerTotal() {
+        totalGlobal = 0;
+        for (let item in panier) totalGlobal += panier[item].qty * panier[item].prix;
+        document.getElementById('total-amount').innerText = totalGlobal.toLocaleString();
+    }
+
+    function validerCommande() {
+        if (totalGlobal === 0) { alert("Veuillez sélectionner au moins un article !"); return; }
+        let message = "📄 *REÇU - ASSINIE MAFIA*\n--------------------------\n";
+        for (let item in panier) {
+            if (panier[item].qty > 0) {
+                message += "▪️ " + item + " (x" + panier[item].qty + ") : " + (panier[item].qty * panier[item].prix).toLocaleString() + " F\n";
+            }
+        }
+        message += "--------------------------\n*TOTAL : " + (totalGlobal + 2500).toLocaleString() + " FCFA* (Livraison incluse)\n";
+        message += "⚠️ Règlement : 0101300528 ou 0788747766";
+        window.open("https://wa.me/2250101300528?text=" + encodeURIComponent(message), "_blank");
+    }
 </script>
 
 </body>
