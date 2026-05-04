@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Assinie Mafia</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --bg: #fdfaf6;
+            --success: #27ae60;
+            --warning: #d35400;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: var(--primary);
+        }
+
+        /* Message défilant mis à jour */
+        .marquee-container {
+            background: var(--warning);
+            color: white;
+            padding: 10px 0;
+            font-weight: bold;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            color: white;
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .container { max-width: 800px; margin: auto; padding: 20px; }
+
+        h2 {
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+            margin-top: 40px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            color: var(--primary);
+            background: rgba(230, 126, 34, 0.1);
+        }
+
+        .card {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: scale(1.01); }
+
+        .info { flex: 1; }
+        .info b { display: block; font-size: 1.1rem; margin-bottom: 5px; }
+        .price { color: var(--accent); font-weight: bold; font-size: 1rem; }
+
+        button {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delivery-info {
+            text-align: center;
+            color: var(--warning);
+            font-weight: bold;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        .payment-box {
+            background: #fff;
+            border: 2px dashed var(--accent);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .activity-card { background: #eef2f3; border: 1px solid #d1d8e0; }
+
+    </style>
+</head>
+<body>
+
+<div class="marquee-container">
+    <div class="marquee-text">
+        ⚠️ IMPORTANCE : Livraison à partir de 2 500 FCFA — La commande est validée uniquement après PAIEMENT TOTAL sur nos numéros — Merci de votre confiance !
+    </div>
+</div>
+
+<header>
+    <h1>🌴 ASSINIE MAFIA</h1>
+    <p>L'excellence culinaire au bord de la lagune</p>
+</header>
+
+<div class="container">
+
+    <!-- 1. NOURRITURES -->
+    <section>
+        <h2>🍽️ 1 - NOURRITURES</h2>
+        
+        <!-- SOUPE (Nouvelle sous-section) -->
+        <div style="padding-left: 10px; margin-bottom: 15px; color: var(--accent); font-weight: bold;">🥣 NOS SOUPES</div>
+        <div class="card">
+            <div class="info"><b>Soupe du Pêcheur / Diverses</b><span class="price">À partir de 10 000 FCFA</span></div>
+            <button onclick="commander('Soupe', 10000)">Commander</button>
+        </div>
+
+        <div style="padding-left: 10px; margin-bottom: 15px; color: var(--accent); font-weight: bold;">🔥 SPÉCIALITÉS</div>
+        <div class="card">
+            <div class="info"><b>Poulet Braisé</b><span class="price">10 000 FCFA</span></div>
+            <button onclick="commander('Poulet Braisé', 10000)">Commander</button>
+        </div>
+
+        <div class="card">
+            <div class="info"><b>Langouste Grillée</b><span class="price">23 000 FCFA</span></div>
+            <button onclick="commander('Langouste Grillée', 23000)">Commander</button>
+        </div>
+
+        <div class="card">
+            <div class="info"><b>Poêlée de Lapin Coco-Curry</b><span class="price">20 000 FCFA</span></div>
+            <button onclick="commander('Lapin Coco-Curry', 20000)">Commander</button>
+        </div>
+    </section>
+
+    <!-- 2. BOISSONS -->
+    <section>
+        <h2>🥤 2 - BOISSONS</h2>
+        <div class="card">
+            <div class="info"><b>Sucreries & Bières</b><span class="price">1 000 - 2 000 FCFA</span></div>
+            <button onclick="commander('Boisson', 1000)">Commander</button>
+        </div>
+        <div class="card">
+            <div class="info"><b>Vins de Table</b><span class="price">À partir de 15 000 FCFA</span></div>
+            <button onclick="commander('Bouteille de Vin', 15000)">Commander</button>
+        </div>
+    </section>
+
+    <!-- 3. ACTIVITÉS LAGUNAIRES -->
+    <section>
+        <h2>🚤 3 - ACTIVITÉS LAGUNAIRES</h2>
+        <div class="card activity-card">
+            <div class="info"><b>Jet-Ski</b><span class="price">1 500 FCFA / min</span></div>
+            <button onclick="commander('Jet-Ski', 1500)">Réserver</button>
+        </div>
+        <div class="card activity-card">
+            <div class="info"><b>Balade Lagunaire (1h30)</b><span class="price">12 000 FCFA / pers</span></div>
+            <button onclick="commander('Balade Lagunaire', 12000)">Réserver</button>
+        </div>
+    </section>
+
+    <div class="delivery-info">🛵 Livraison disponible à partir de 2 500 FCFA</div>
+
+    <div class="payment-box">
+        <h3>💳 PAIEMENTS (WAVE / MOOV / ORANGE)</h3>
+        <p><b>Numéros :</b> 01 01 30 05 28 / 07 88 74 77 66</p>
+    </div>
+</div>
+
+<script>
+function commander(nom, prix) {
+    let message = "Bonjour Assinie Mafia, je souhaite commander : " + nom + 
+                  " (Prix : " + prix + " FCFA).\n" +
+                  "J'ai noté que la livraison est à partir de 2500F et que la validation se fait après paiement total.";
+    
+    let numero = "2250101300528";
+    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(message), "_blank");
+}
+</script>
+
+</body>
+</html>
